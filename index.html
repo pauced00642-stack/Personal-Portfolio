@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | Fibonacci & More</title>
+    <meta name="description"
+        content="A premium portfolio showcasing Python exercises and web simulations. Explore the Fibonacci sequence generator.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <canvas id="particle-canvas"></canvas>
+
+    <div class="container">
+        <header class="glass">
+            <div class="profile-container">
+                <div class="photo-wrapper" title="Click to change photo">
+                    <img id="profile-photo" src="Profile.jpg" alt="Profile Photo">
+                </div>
+                <div class="profile-info">
+                    <h1 contenteditable="true" id="user-name">Code Architect</h1>
+                    <p contenteditable="true" id="user-role">Full-Stack Developer & Python Enthusiast</p>
+                </div>
+            </div>
+        </header>
+
+        <div class="grid">
+            <!-- Fibonacci Card -->
+            <section class="card glass">
+                <h2>Fibonacci Sequence</h2>
+                <div class="card-content">
+                    <div class="simulation">
+                        <p>Generate the first 'n' terms of the Fibonacci sequence dynamically.</p>
+                        <input type="number" id="fib-input" placeholder="Enter terms (e.g. 10)" min="1" max="1000">
+                        <button id="fib-generate">Generate Sequence</button>
+                        <div class="output" id="fib-output">Output will appear here...</div>
+                    </div>
+                    <div class="code-block">
+                        <h3>Python Core Logic</h3>
+                        <pre><code><span class="keyword">def</span> <span class="function">get_fibonacci</span>(n):
+    <span class="keyword">if</span> n <= <span class="string">0</span>: <span class="keyword">return</span> []
+    seq = [<span class="string">0</span>]
+    <span class="keyword">if</span> n == <span class="string">1</span>: <span class="keyword">return</span> seq
+    seq.append(<span class="string">1</span>)
+    <span class="keyword">while</span> <span class="function">len</span>(seq) < n:
+        seq.append(seq[-<span class="string">1</span>] + seq[-<span class="string">2</span>])
+    <span class="keyword">return</span> seq</code></pre>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
